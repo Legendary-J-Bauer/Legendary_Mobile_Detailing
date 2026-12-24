@@ -1,7 +1,6 @@
 # Legendary Mobile Detailing SEO Audit
 
-**Reviewed:** December 24, 2026  
-**Site:** [https://lmd.autos](https://lmd.autos)
+**Reviewed:** December 24, 2026 · **Site:** [https://lmd.autos](https://lmd.autos)
 
 ## Summary
 
