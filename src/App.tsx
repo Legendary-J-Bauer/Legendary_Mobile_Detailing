@@ -71,7 +71,7 @@ function Header({ path }: { path: string }) {
   return <>
     <div className="announcement"><span className="announcement-star">✳</span> Mobile detailing in Beaufort, Port Royal &amp; Lady’s Island <a href="/services">View pricing <Arrow /></a></div>
     <header className="header">
-      <a href="/" className="brand" aria-label="Legendary Mobile Detailing home"><img className="brand-logo" src="/legendary-mobile-detailing-logo.png" alt="Legendary Mobile Detailing" /></a>
+      <a href="/" className="brand" aria-label="Legendary Mobile Detailing home"><img className="brand-logo" src="/legendary-mobile-detailing-logo.webp" alt="Legendary Mobile Detailing" width="512" height="512" /></a>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen}>{menuOpen ? '×' : '☰'}</button>
       <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
         {links.map(([href, label]) => <a key={href} href={href} aria-current={path === href ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>)}
@@ -82,12 +82,12 @@ function Header({ path }: { path: string }) {
 }
 
 function Footer() {
-  return <footer className="footer"><a href="/" className="brand footer-brand"><img className="brand-logo" src="/legendary-mobile-detailing-logo.png" alt="Legendary Mobile Detailing" /></a><span>Mobile detailing in Beaufort, SC.</span><div className="footer-links"><a href="/services">Services &amp; pricing</a><a href="/gallery">Gallery</a><a href="/about">About John</a><a href="/service-area">Service area</a><a href="/quote">Request a quote</a></div><small className="copyright">© 2026 Legendary Mobile Detailing</small></footer>
+  return <footer className="footer"><a href="/" className="brand footer-brand"><img className="brand-logo" src="/legendary-mobile-detailing-logo.webp" alt="Legendary Mobile Detailing" width="512" height="512" /></a><span>Mobile detailing in Beaufort, SC.</span><div className="footer-links"><a href="/services">Services &amp; pricing</a><a href="/gallery">Gallery</a><a href="/about">About John</a><a href="/service-area">Service area</a><a href="/quote">Request a quote</a></div><small className="copyright">© 2026 Legendary Mobile Detailing</small></footer>
 }
 
 function Hero() {
   return <section className="hero">
-    <div className="hero-image" role="img" aria-label="A beautifully detailed car on the road" /><div className="hero-wash" />
+    <img className="hero-image-element" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=76" srcSet="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=640&q=76 640w, https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=76 1100w, https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=76 1600w" sizes="100vw" alt="A sports car on the road" loading="eager" fetchPriority="high" decoding="async" /><div className="hero-wash" />
     <div className="hero-content"><div className="eyebrow"><span /> MOBILE AUTO DETAILING · BEAUFORT, SC</div><h1>Good as new.<br /><em>Feels like yours.</em></h1><p>Mobile car detailing in Beaufort, Port Royal and Lady’s Island, South Carolina. Thoughtful interior and exterior care, brought to your driveway.</p><div className="hero-actions"><a className="button button-accent" href="/services">Explore packages <Arrow /></a><a href="/service-area" className="text-link">Where we work <span>↓</span></a></div><div className="hero-proof"><div className="avatar-stack"><span>✳</span></div><div><strong>Thoughtful care, made convenient.</strong><small>Serving Beaufort County’s Sea Islands</small></div></div></div>
     <div className="hero-badge"><span>✳</span><strong>WE COME<br />TO YOU</strong><small>YOU KEEP YOUR DAY</small></div><div className="hero-caption">THOUGHTFUL CARE, DOWN TO THE LAST DETAIL <span>BEAUFORT COUNTY, SOUTH CAROLINA</span></div>
   </section>

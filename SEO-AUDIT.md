@@ -12,8 +12,12 @@ The current site is technically easier for search engines and AI crawlers to rea
 
 - Pre-rendered the home, services, about, service-area, gallery, and quote pages as separate HTML documents. Each page now has its own title, description, canonical, Open Graph, and Twitter metadata.
 - Replaced temporary Vercel URLs with `https://lmd.autos`.
+- Added permanent Vercel redirects from `www.lmd.autos` and the production `.vercel.app` hostname to `lmd.autos`, preserving page paths.
 - Added a public `robots.txt` and an XML sitemap listing the five indexable pages.
 - Added conservative Organization structured data with the business name, published phone and email, services, and the three stated service areas.
+- Added service and area-served structured data to the services page.
+- Added resized WebP versions of the on-page logos and reserved the originals for social previews and schema.
+- Made the home hero a high-priority responsive image with smaller width and quality variants, instead of a single 2200-pixel CSS background request.
 - Added a real custom 404 page and removed the catch-all rewrite that made unknown URLs look like successful pages.
 - Removed sample-looking empty gallery cards. The gallery is marked `noindex` until real work photos are available.
 

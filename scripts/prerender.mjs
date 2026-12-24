@@ -31,6 +31,22 @@ try {
       .replace('<div id="root"></div>', `<div id="root">${markup}</div>`)
 
     if (meta.robots) html = html.replace('<meta name="robots" content="index,follow" />', `<meta name="robots" content="${meta.robots}" />`)
+    if (route === '/services') {
+      const serviceSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Mobile car detailing',
+        description: meta.description,
+        provider: { '@type': 'Organization', name: 'Legendary Mobile Detailing', url: 'https://lmd.autos/' },
+        areaServed: [
+          { '@type': 'City', name: 'Beaufort, South Carolina' },
+          { '@type': 'City', name: 'Port Royal, South Carolina' },
+          { '@type': 'Place', name: 'Lady’s Island, South Carolina' },
+        ],
+        serviceType: ['Interior detailing', 'Exterior detailing', 'Interior and exterior detail packages'],
+      }
+      html = html.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(serviceSchema)}</script>\n  </head>`)
+    }
 
     const output = route === '/' ? path.resolve('dist/index.html') : path.resolve(`dist${route}.html`)
     await mkdir(path.dirname(output), { recursive: true })

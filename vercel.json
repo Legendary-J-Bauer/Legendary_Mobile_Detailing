@@ -1,4 +1,19 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www\\.lmd\\.autos" }],
+      "destination": "https://lmd.autos/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "legendary-mobile-detailing\\.vercel\\.app" }],
+      "destination": "https://lmd.autos/:path*",
+      "permanent": true
+    }
+  ]
 }
