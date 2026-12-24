@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 
 const vehicleSizes = [
   { key: 'sedan', label: 'Sedan / coupe' },
@@ -122,13 +122,40 @@ function QuotePage() {
     setSelectedServices(current => current.includes(service) ? current.filter(item => item !== service) : [...current, service])
   }
 
+  function openQuoteEmail(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const fields: [string, FormDataEntryValue | null][] = [
+      ['Name', form.get('name')],
+      ['Email', form.get('email')],
+      ['Phone', form.get('phone')],
+      ['Preferred date', form.get('preferredDate')],
+      ['Best time', form.get('preferredTime')],
+      ['Service address', form.get('address')],
+      ['City or area', form.get('city')],
+      ['ZIP code', form.get('zip')],
+      ['Vehicle year', form.get('vehicleYear')],
+      ['Vehicle make', form.get('vehicleMake')],
+      ['Vehicle model', form.get('vehicleModel')],
+      ['Vehicle size', form.get('vehicleSize')],
+      ['Notes', form.get('notes')],
+    ]
+    const lines = fields
+      .filter(([, value]) => typeof value === 'string' && value.trim())
+      .map(([label, value]) => `${label}: ${value}`)
+    lines.push(`Services requested: ${selectedServices.length ? selectedServices.join(', ') : 'Not selected'}`)
+    if (photoNames.length) lines.push(`Photos selected: ${photoNames.join(', ')} (please attach these files before sending)`)
+    const subject = `Detailing quote request from ${String(form.get('name'))}`
+    window.location.href = `mailto:legendarydetailing843@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`
+  }
+
   return <main className="page-main"><section className="quote-page section">
     <div className="eyebrow dark"><span /> TELL US WHAT YOU NEED</div>
     <h1 className="page-title">Request a<br /><em>detailing quote.</em></h1>
     <p className="quote-lede">Share a few details about you, your vehicle and a time that works. Photos are optional, but they can help us understand the vehicle’s condition.</p>
-    <div className="quote-status" role="status"><strong>Online requests are not sending yet.</strong><span>The form is ready for the email connection. Until then, call or email John directly using the contact details alongside it.</span></div>
+    <div className="quote-status" role="status"><strong>Finish your request in your email app.</strong><span>Submitting opens a prefilled email to John. Review the details and press Send. If you selected photos, attach them to that email.</span></div>
     <div className="quote-columns">
-      <form className="quote-form" onSubmit={event => event.preventDefault()}>
+      <form className="quote-form" onSubmit={openQuoteEmail}>
         <fieldset className="quote-fieldset"><legend>How can John reach you?</legend><div className="quote-fields">
           <label className="quote-field"><span>Full name <b>*</b></span><input name="name" type="text" autoComplete="name" placeholder="Your name" required /></label>
           <label className="quote-field"><span>Email address <b>*</b></span><input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
@@ -152,15 +179,15 @@ function QuotePage() {
 
         <fieldset className="quote-fieldset"><legend>Which service(s) are you interested in?</legend><details className="service-picker"><summary>{selectedServices.length ? `${selectedServices.length} service${selectedServices.length === 1 ? '' : 's'} selected` : 'Choose one or more services'}</summary><div className="service-options">{serviceOptions.map(service => <label key={service}><input type="checkbox" checked={selectedServices.includes(service)} onChange={() => toggleService(service)} /><span>{service}</span></label>)}</div></details><small className="field-help">Select as many as you like. John will confirm the best package and any condition-based add-ons with you.</small></fieldset>
 
-        <fieldset className="quote-fieldset"><legend>Anything else we should know?</legend><label className="quote-field"><span>Notes <small>(optional)</small></span><textarea name="notes" rows={4} placeholder="Tell us about stains, sand, pet hair, or anything else you’d like cleaned." /></label></fieldset>
+        <fieldset className="quote-fieldset"><legend>Anything else we should know?</legend><label className="quote-field"><span>Notes <small>(optional)</small></span><textarea name="notes" rows={4} maxLength={1000} placeholder="Tell us about stains, sand, pet hair, or anything else you’d like cleaned." /></label></fieldset>
 
         <fieldset className="quote-fieldset"><legend>Add photos <small>(optional)</small></legend><label className="quote-field file-field"><span>Choose vehicle photos</span><input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={event => setPhotoNames(Array.from(event.target.files ?? [], file => file.name))} /><small>Photos can help us estimate sand, pet hair, stains, or other extra cleaning.</small></label>{photoNames.length > 0 && <p className="selected-files">{photoNames.length} photo{photoNames.length === 1 ? '' : 's'} selected: {photoNames.join(', ')}</p>}</fieldset>
 
-        <button className="button button-accent quote-submit" type="submit" disabled aria-describedby="quote-submit-note">Send quote request <Arrow /></button>
-        <p className="submit-note" id="quote-submit-note">Online sending will be enabled after the Resend email service and domain are connected.</p>
+        <button className="button button-accent quote-submit" type="submit" aria-describedby="quote-submit-note">Continue to email app <Arrow /></button>
+        <p className="submit-note" id="quote-submit-note">Your email app opens with the request details. Review and send the message to finish.</p>
       </form>
 
-      <aside className="quote-contact"><span className="about-kicker">NEED A QUOTE TODAY?</span><h2>Reach John<br /><em>directly.</em></h2><p>Online form delivery is being set up. Call, text, or email to request your detail in the meantime.</p><a href="tel:+18034235698">(803) 423-5698</a><a href="mailto:legendarydetailing843@gmail.com">legendarydetailing843@gmail.com</a><small>Serving Beaufort, Port Royal and Lady’s Island, SC.</small></aside>
+      <aside className="quote-contact"><span className="about-kicker">NEED A QUOTE TODAY?</span><h2>Reach John<br /><em>directly.</em></h2><p>Use the form to prepare an email, or call or text John.</p><a href="tel:+18034235698">(803) 423-5698</a><a href="mailto:legendarydetailing843@gmail.com">legendarydetailing843@gmail.com</a><small>Hours: Monday–Saturday, 7 am–5 pm. Closed Sunday.</small><small>Serving Beaufort, Port Royal and Lady’s Island, SC.</small></aside>
     </div>
   </section></main>
 }
