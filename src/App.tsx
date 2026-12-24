@@ -37,19 +37,17 @@ const addOns = [
   { name: 'Headlight restoration', prices: ['$75', '$75', '$75'], note: 'Both headlights; final condition check before work.' },
 ]
 
-const pageMeta: Record<string, { title: string; description: string }> = {
+export const pageMeta: Record<string, { title: string; description: string; robots?: string }> = {
   '/': { title: 'Mobile Detailing in Beaufort, SC | Legendary', description: 'Mobile detailing for Beaufort, Port Royal and Lady’s Island. Explore services and clear pricing from Legendary Mobile Detailing.' },
   '/services': { title: 'Detailing Services & Prices | Beaufort, SC | Legendary', description: 'Compare interior, exterior and complete mobile detailing packages with clear size-based pricing in Beaufort, Port Royal and Lady’s Island, SC.' },
   '/about': { title: 'Meet John | Legendary Mobile Detailing in Beaufort, SC', description: 'Meet John, born and raised in Beaufort, and learn why he started Legendary Mobile Detailing after 40 years in corporate life.' },
   '/service-area': { title: 'Mobile Detailing Service Area | Beaufort County, SC', description: 'Mobile car detailing in Beaufort, Port Royal and Lady’s Island, South Carolina. See where Legendary Mobile Detailing comes to you.' },
-  '/gallery': { title: 'Before & After Detailing Gallery | Legendary Mobile Detailing', description: 'See before and after mobile detailing transformations. Browse interior and exterior details from Legendary Mobile Detailing in Beaufort County, SC.' },
+  '/gallery': { title: 'Detailing Gallery | Legendary Mobile Detailing', description: 'View detailing work from Legendary Mobile Detailing in Beaufort County, South Carolina.', robots: 'noindex,follow' },
   '/quote': { title: 'Request a Detailing Quote | Beaufort, SC | Legendary', description: 'Contact Legendary Mobile Detailing for an interior, exterior or complete detail quote in Beaufort, Port Royal and Lady’s Island, SC.' },
 }
 
 const beforePhotoFiles = import.meta.glob<string>('../gallery_photos/car*-before.{avif,gif,jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' })
 const afterPhotoFiles = import.meta.glob<string>('../gallery_photos/car*-after.{avif,gif,jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' })
-
-const currentPath = window.location.pathname.replace(/\/$/, '') || '/'
 
 function Arrow() { return <span aria-hidden="true">↗</span> }
 
@@ -61,8 +59,8 @@ function PageMeta({ path }: { path: string }) {
     document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description)
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', meta.title)
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', meta.description)
-    document.querySelector('meta[property="og:url"]')?.setAttribute('content', `https://legendary-mobile-detailing.vercel.app${path === '/' ? '/' : path}`)
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://legendary-mobile-detailing.vercel.app${path === '/' ? '/' : path}`)
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', `https://lmd.autos${path === '/' ? '/' : path}`)
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://lmd.autos${path === '/' ? '/' : path}`)
   }, [path])
   return null
 }
@@ -184,7 +182,6 @@ function collectGalleryVehicles() {
     pair[match[2].toLowerCase() as 'before' | 'after'] = url
     pairs.set(id, pair)
   }
-  if (pairs.size === 0) for (const id of ['car01', 'car02', 'car03', 'car04']) pairs.set(id, {})
   return [...pairs.entries()].sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true })).map(([id, photos]) => ({
     id,
     before: photos.before,
@@ -197,6 +194,7 @@ const galleryVehicles = collectGalleryVehicles()
 
 function GalleryGrid() {
   const [revealed, setRevealed] = useState<Record<string, boolean>>({})
+  if (galleryVehicles.length === 0) return <div className="gallery-empty"><p>Before-and-after photos are being added. In the meantime, see the detailing packages and contact John for a quote.</p><a className="button button-accent" href="/quote">Request a quote <Arrow /></a></div>
   return <div className="gallery-grid">{galleryVehicles.map((item, index) => <article className="gallery-card" key={item.id}>
     <button className={`gallery-pair${revealed[item.id] ? ' is-revealed' : ''}`} type="button" onClick={() => setRevealed(current => ({ ...current, [item.id]: !current[item.id] }))} aria-pressed={Boolean(revealed[item.id])} aria-label={`${item.vehicle} ${item.service} before and after. Tap to ${revealed[item.id] ? 'show before' : 'show after'}.`}>
       {item.before ? <img className="gallery-before" src={item.before} alt={`${item.vehicle} before ${item.service.toLowerCase()}`} loading={index < 2 ? 'eager' : 'lazy'} /> : <span className="gallery-placeholder gallery-before"><strong>Before photo</strong><small>{item.id}-before.webp</small><i>Photo pair ready when you are</i></span>}
@@ -209,7 +207,7 @@ function GalleryGrid() {
 }
 
 function GalleryPage() {
-  return <main className="page-main"><section className="gallery-page section"><div className="eyebrow dark"><span /> THE FINISH, SIDE BY SIDE</div><h1 className="page-title">A little care.<br /><em>A big difference.</em></h1><p className="gallery-lede">Compare each vehicle before and after its detail. Add photo pairs to the gallery_photos folder and they’ll appear here automatically.</p><GalleryGrid /><p className="gallery-back"><a className="text-link" href="/services">Explore our detailing packages <Arrow /></a></p></section></main>
+  return <main className="page-main"><section className="gallery-page section"><div className="eyebrow dark"><span /> DETAILING GALLERY</div><h1 className="page-title">A little care.<br /><em>A big difference.</em></h1><p className="gallery-lede">Photos of completed detailing work will appear here as they’re added.</p><GalleryGrid /><p className="gallery-back"><a className="text-link" href="/services">Explore our detailing packages <Arrow /></a></p></section></main>
 }
 
 function HomePage() {
@@ -233,7 +231,7 @@ function NotFoundPage() {
   return <main className="not-found section"><div className="eyebrow dark"><span /> PAGE NOT FOUND</div><h1 className="page-title">Let’s get you<br /><em>back on track.</em></h1><a className="button button-accent" href="/">Go to home <Arrow /></a></main>
 }
 
-export default function App() {
-  const page = pageMeta[currentPath] ? currentPath : ''
+export default function App({ path = typeof window === 'undefined' ? '/' : window.location.pathname.replace(/\/$/, '') || '/' }: { path?: string } = {}) {
+  const page = pageMeta[path] ? path : ''
   return <><PageMeta path={page} /><Header path={page} />{page === '/' ? <HomePage /> : page === '/services' ? <ServicesPage /> : page === '/about' ? <AboutPage /> : page === '/service-area' ? <ServiceAreaPage /> : page === '/gallery' ? <GalleryPage /> : page === '/quote' ? <QuotePage /> : <NotFoundPage />}<Footer /></>
 }
